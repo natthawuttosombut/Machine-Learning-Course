@@ -6,8 +6,8 @@ Repository for lab exercises and assignments in the **Machine Learning (ML)** co
 
 | | |
 |---|---|
-| Name | _(ชื่อ-นามสกุล)_ |
-| Student ID | _(รหัสนักศึกษา)_ |
+| Name | นายณัฐวุฒิ โตสมบัติ |
+| Student ID | 1168304620044 |
 | Section | 3 |
 | GitHub | [@natthawuttosombut](https://github.com/natthawuttosombut) |
 
