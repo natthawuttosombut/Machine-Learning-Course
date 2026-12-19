@@ -12,8 +12,8 @@
 | Channels | 32 ช่อง แบ่งเป็น 5 บริเวณสมอง (region_info)
 | Preprocessing | Butterworth low-pass filter 40 Hz เเต่ถ้าเกิน 40 Hz คือ สัญญาณรวบกวน
 | Features | 18 Feature ได้เเก่ (เวลา 10ตัว คือ std, min, max, range, skewness, kurtosis, line l ength, zero crossing ) , (ความถี่ 10ตัว คือ log + 5 คลื่น , relative + 5 คลื่น)
-| Scaling | 
-| Algorithm | 
-| Models | 
-| Choosing k | 
-| Visualization | 
+| Scaling | ค่าเฉลี่ย(mean = 0), ส่วนเบี่ยงเบนมาตรฐาน(std = 1)
+| Algorithm | K-Means
+| Models | K = 3
+| Choosing k | Elbow method (inertia) + silhouette score, k = 2–10 
+| Visualization | Visualization | PCA to 2D (PC1 + PC2 explain 78.0% of the variance)
