@@ -1,19 +1,39 @@
 # ML-02-Clustering
  
- LAB02 Clustering หรือเเปลเป็นไทยว่า การจัดกลุ่มของข้อมูล ซึ่งข้อมูลดิบผมจะใช้คำว่า Raw data เเทน Dataset เพระา Dataset อ่านจะผ่านการประมวลผลมาเเล้ว จากโจทย์ที่ได้มา 3 โจทย์ผมเลือก Raw data เพราะเเน่นอนว่า Unsupervised ไม่จำเป็นต้องมี Target ก่อนให้ AI Train โดยผมได้ใช้โจทย์เเรกมาเพื่อนำมาใช้ในการทำ Lab ซึ่งหัวข้อก็คือ "ข้อมูลคลื่นไฟฟ้าสมอง (Electroencephalography: EEG)" โดยลิงค์ Raw Data คือลิงค์ https://www.kaggle.com/datasets/samnikolas/eeg-dataset ส่วนตัวลองไปเปรียบเทียบมาเเล้วคือว่า ลิงค์เเรกข้อมูลของเเถวของค่าที่วัดได้มีเยอะมากว่า ลิงค์สองถึง 10.8 เท่า โดยลิงค์เเรกมีข้อมูล rows = 8,064 cols = 32 เเละลิงค์ที่สองมี rows = 2,000 cols = 12 ซึ่งถ้ามีข้อมูลมากเท่าไหร่ Centroid (จุดศูนย์กลาง) ยิ่งแม่นขึ้น เเต่ข้อเสียของลิงค์เเรกก็คือว่า พวก labels ที่จะเอามา ประเมินประสิทธิภาพหรือตัวชี้วัดไม่สามารถทำได้ (หรือปล่าว อันนี้ก็ต้องศึกษาต่อไป) เเละต่อไปนี้ก็จะเป็น ขั้นตอนของการ Process ตลอดในการทำ Lab02 ในครั้งนี้ครับ
+ LAB02 Clustering หรือเเปลเป็นไทยว่า การจัดกลุ่มของข้อมูล ซึ่งข้อมูลดิบผมจะใช้คำว่า Raw data เเทน Dataset เพระา Dataset อ่านจะผ่านการประมวลผลมาเเล้ว จากโจทย์ที่ได้มา 3 โจทย์ผมเลือก Raw data เพราะเเน่นอนว่า Unsupervised ไม่จำเป็นต้องมี Target ก่อนให้ AI Train โดยผมได้ใช้โจทย์เเรกมาเพื่อนำมาใช้ในการทำ Lab ซึ่งหัวข้อก็คือ "ข้อมูลคลื่นไฟฟ้าสมอง (Electroencephalography: EEG)" โดยลิงค์ Raw Data คือลิงค์ https://www.kaggle.com/datasets/samnikolas/eeg-dataset ส่วนตัวลองไปเปรียบเทียบมาเเล้วคือว่า ลิงค์เเรกข้อมูลของเเถวของค่าที่วัดได้มีเยอะมากว่า ลิงค์สองถึง 10.8 เท่า โดยลิงค์เเรกมีข้อมูล rows = 8,064 cols = 32 เเละลิงค์ที่สองมี rows = 2,000 cols = 12 ซึ่งถ้ามีข้อมูลมากเท่าไหร่ Centroid (จุดศูนย์กลาง) ยิ่งแม่นขึ้น เเต่ข้อเสียของลิงค์เเรกก็คือว่า พวก labels ไม่มีมาให้ การที่จะเอามาประเมินประสิทธิภาพหรือตัวชี้วัดเลยไม่สามารถทำได้ (หรือปล่าว อันนี้ก็ต้องศึกษาต่อไป) เเละต่อไปนี้ก็จะเป็น ขั้นตอนของการ Process ตลอดในการทำ Lab02 ในครั้งนี้ครับ
 
-### Dataset and Experiment Setup
+### ⚙️Dataset and Experiment Setup (การตั้งค่าเเละข้อมูลดิบต่างๆ)
 
 | Setting | Value |
-| --- | --- |
-| Dataset | 
-| Segments | 
-| Segment length | 
-| Sets (folder) | 
-| Preprocessing | 
-| Features | 
-| Scaling | 
-| Algorithm | 
-| Models | 
-| Choosing k | 
-| Visualization | 
+| --- | --- | 
+| Dataset | https://www.kaggle.com/datasets/samnikolas/eeg-dataset (EEG Dataset)
+| Segments | 32 ช่อง × 15 segment ต่อช่อง = 480 segments
+| Segment length | วัดความยาวคลื่น ยาว 4 วินาที , 512 จุดข้อมูล, เครื่องวัดค่า 128 ครั้งต่อวินาที
+| Channels | 32 ช่อง แบ่งเป็น 5 บริเวณสมอง (region_info)
+| Preprocessing | Butterworth low-pass filter 40 Hz เเต่ถ้าเกิน 40 Hz คือ สัญญาณรวบกวน
+| Features | 18 Feature ได้เเก่ (เวลา 10ตัว คือ std, min, max, range, skewness, kurtosis, line l ength, zero crossing ) , (ความถี่ 10ตัว คือ log + 5 คลื่น , relative + 5 คลื่น)
+| Scaling | ค่าเฉลี่ย(mean = 0), ส่วนเบี่ยงเบนมาตรฐาน(std = 1)
+| Algorithm | K-Means
+| Models | K = 3
+| Choosing k | Elbow method (inertia) + silhouette score, k = 2–10 
+| Visualization | Visualization | PCA to 2D (PC1 + PC2 explain 78.0% of the variance)
+
+## 📂Project Structure (โครงสร้างต่างๆของโปรเจค) 
+
+```text
+ML-02-Clustering/
+├── run.py                # รันโปรเจคภายในโปรเจคพร้อมกันภายในไฟล์นี้
+├── load_data.py          # Step 1: CSV_DATA/features_raw.csv -> RESULT_DATA/eeg_raw.csv (โหลดข้อมูลดิบเตรียมไว้)
+├── preprocess.py         # Step 2: filter + features -> RESULT_DATA/eeg_features.csv (คัดกรองข้อมูลพวก Hz เพื่อให้ง่ายต่อขั้นตอน K-means)
+├── k_mean.py             # Step 3: elbow + K-Means + PCA -> RESULT_DATA/cluster_result.csv (ทำการจัดกลุ่ม (Clustering โดยใช้ K-means))
+├── evaluation.py         # Step 4: metrics + crosstab -> RESULT_DATA/evaluation.csv (ทำการวัดผล K-means แต่ละกลุ่มหมายถึงอะไร)
+├── tune_kmean.py         # Step 5: fine-tune K-Means parameters -> RESULT_DATA/tuning_*.csv (จูน hyperparameter ของ K-Means แล้วดูว่าผลดีขึ้นหรือไม้)
+├── plot.py               # Step 6: read csv -> FIGURES/*.png (รวมไฟล์ผลลัพธ์ทั้งหมด เอามาเป็นภาพ)
+├── README.md             # Project description (Readme)
+├── CSV_DATA/             # Raw data: features_raw.csv (folder ที่เอาไว้เก็บไฟล์ Raw data ที่ dowload มาจากลิงค์)
+├── RESULT_DATA/          # All output .csv files (ผลลัพท์ของการ process ต่างๆของไฟล์นั้นๆ เพื่อที่จะนำเอาไฟล์นี้ไปใช้ต่อได้อีก)
+└── FIGURES/              # All output .png figures (เอาไว้เก็บรูปภาพโดย บันทึกจากไฟล์ plot.py สงมาที่ folder นี้)
+```
+### Clustering Performance
+⚠️ อย่างที่ผมบอกไปข้างต้นว่า ลิงค์ : https://www.kaggle.com/datasets/samnikolas/eeg-dataset/suggestions ไม่ได้มี label ซึ่งตัวผมก็ไม่รู้ว่ามันสามารถสร้างเองได้ไหมเพราะตัวเว็บนี้ไม่ได้บอก label มาตราฐานมาให้เหมือนกับ ใน ML-02-Clustering ตัวอย่าง : https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering ซึ่งผมก็ได้ไป Re-search ข้อมูลมาได้ดังนี้ 
+<img src="IMAGES/bonn_files.png" alt="Bonn EEG dataset files" width="700">
