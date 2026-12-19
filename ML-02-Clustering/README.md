@@ -17,6 +17,7 @@
 | Models | K = 3
 | Choosing k | Elbow method (inertia) + silhouette score, k = 2–10 
 | Visualization | Visualization | PCA to 2D (PC1 + PC2 explain 78.0% of the variance)
+<<<<<<< HEAD
 
 ## 📂Project Structure (โครงสร้างต่างๆของโปรเจค) 
 
@@ -36,4 +37,6 @@ ML-02-Clustering/
 ```
 ### Clustering Performance
 ⚠️ อย่างที่ผมบอกไปข้างต้นว่า ลิงค์ : https://www.kaggle.com/datasets/samnikolas/eeg-dataset/suggestions ไม่ได้มี label ซึ่งตัวผมก็ไม่รู้ว่ามันสามารถสร้างเองได้ไหมเพราะตัวเว็บนี้ไม่ได้บอก label มาตราฐานมาให้เหมือนกับ ใน ML-02-Clustering ตัวอย่าง : https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering ซึ่งผมก็ได้ไป Re-search ข้อมูลมาได้ดังนี้ 
-<img src="IMAGES/bonn_files.png" alt="Bonn EEG dataset files" width="700">
+<img src="IMG/bonn_files.png" alt="Bonn EEG dataset files" width="700">
+=======
+>>>>>>> 19ab2102f0150c3196f062b9c8c40fdeb7d5ecf7
