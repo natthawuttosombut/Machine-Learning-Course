@@ -1,7 +1,6 @@
-
 # ML-02-Clustering
-
-EEG Clustering is a Python project that uses K-Means to group EEG signals based on brain activity. It includes data loading, signal filtering, feature extraction, clustering, performance evaluation, and parameter tuning. The results are saved as .csv files and displayed using graphs.
+ 
+ LAB02 Clustering หรือเเปลเป็นไทยว่า การจัดกลุ่มของข้อมูล ซึ่งข้อมูลดิบผมจะใช้คำว่า Raw data เเทน Dataset 
 
 ### Dataset and Experiment Setup
 
