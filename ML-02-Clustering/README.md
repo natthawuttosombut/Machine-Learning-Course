@@ -44,14 +44,10 @@ ML-02-Clustering/
 
 <img src="IMG/bonn_files.png" alt="Bonn EEG dataset files" width="700">
 
-<<<<<<< HEAD
-=======
 2.ไฟล์ข้อมูลดิบ : <br>
 (https://www.kaggle.com/datasets/quands/eeg-dataset)
 
 <img src="IMG/rawData.png" alt="Bonn EEG dataset files" width="700">
-
-
 
 | Set | ไฟล์ ZIP | ความหมาย (label) |
 |---|---|---|
@@ -86,6 +82,11 @@ ML-02-Clustering/
 | K-Means, k = 3 | 0.364 | 1.023 | 281.8 |
 | K-Means, k = 3 (หลังจูน) | **0.369** | – | – |
 
+**Summary:** K-Means ที่ k = 3 แบ่งกลุ่มได้ในระดับพอใช้ (silhouette 0.364) กลุ่มที่ได้แบ่งตาม**ช่วงเวลา** ไม่ได้แบ่งตามบริเวณสมอง และพบกลุ่มเล็ก 25 segment ที่มาจากช่อง FC2 เป็นหลัก ซึ่งน่าจะเป็นสัญญาณรบกวน
 
->>>>>>> c202ec25652cb6bc025d7c5a2aa0a82f514d4bbc
+<table>
+  <tr>
+    <td align="center"><img src="FIGURES/4_cluster_pca.png" alt="PCA: brain region vs K-Means clusters"></td>
+  </tr>
+</table>
 
