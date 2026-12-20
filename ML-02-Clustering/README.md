@@ -119,15 +119,26 @@ ML-02-Clustering/
   <tr>
 </table>
 
- <table>
-  <tr>
-   <td>
-      ถ้าเปรียบเทียบค่า K = 3 ว่าดีที่สุด โดยผ่านกราฟ Elbow method จะได้ภาพดังนี้
-      <td align="center"><img src="FIGURES/11_tuning_stability.png" alt="Stability"></td>
-   </td>
-  </tr>
- </table>
+ <br>
+ **ถ้าเปรียบเทียบค่า K = 3 ว่าดีที่สุด โดยผ่านกราฟ Elbow method จะได้ภาพดังนี้**
 
+
+<img src="IMG/inertia and silhouette.jpg" alt="Elbow method: inertia and silhouette" width="700">
+
+
+**ตารางเปรียบเทียบ Inertia และ Silhouette**
+
+| k | Inertia (ต่ำดี) | ลดลงจาก k ก่อนหน้า | Silhouette (สูงดี) |
+|---:|---:|---:|---:|
+| 2 | 5,412.5 | – | 0.346 |
+| **3** | **3,960.5** | **−1,452.0** | **0.364** |
+| 4 | 3,266.6 | −693.9 | 0.320 |
+| 5 | 2,750.2 | −516.4 | 0.302 |
+| 6 | 2,491.6 | −258.6 | 0.259 |
+| 7 | 2,254.7 | −236.9 | 0.267 |
+| 8 | 2,089.2 | −165.6 | 0.255 |
+| 9 | 1,938.3 | −150.8 | 0.260 |
+| 10 | 1,846.7 | −91.6 | 0.231 |
 
  <table>
  <tr>
@@ -135,7 +146,7 @@ ML-02-Clustering/
    <br>
 
  
-   tuning_stability คือการที่ต้องการรู้ว่า ถ้าสุ่มจุดเริ่มต้นใหม่ ผลการจัดกลุ่มจะเปลี่ยนไปแค่ไหน?
+   **tuning_stability คือการที่ต้องการรู้ว่า ถ้าสุ่มจุดเริ่มต้นใหม่ ผลการจัดกลุ่มจะเปลี่ยนไปแค่ไหน?**
    <td align="center"><img src="FIGURES/11_tuning_stability.png" alt="Stability"></td>
 
   
@@ -147,5 +158,17 @@ ML-02-Clustering/
   </tr>
  </tr>
 </table>
+<br>
 
+## 🛠️Tech Stack (เครื่องมือที่ใช้)
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
+
+## 📝Summary (สรุปผล)
+
+ใน lab02 (Clustering) ผมได้ใช้ raw data จากลิงค์ที่ 1 สัญญาณดิบ 32 ช่อง ยาว 63 วินาที แต่ไม่มี label มาให้ ผมเลยได้หั่นสัญญาณเป็น segment ละ 4 วินาที ได้ทั้งหมด 480 segment เเล้วกรองสัญญาณ ที่มากกว่า40hz นั้นคือสัญญาณรบกวนออก
