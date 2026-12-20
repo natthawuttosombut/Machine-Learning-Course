@@ -36,7 +36,8 @@ ML-02-Clustering/
 └── FIGURES/              # All output .png figures (เอาไว้เก็บรูปภาพโดย บันทึกจากไฟล์ plot.py สงมาที่ folder นี้)
 ```
 ### Clustering Performance
+
 ⚠️ อย่างที่ผมบอกไปข้างต้นว่า ลิงค์ : https://www.kaggle.com/datasets/samnikolas/eeg-dataset/suggestions ไม่ได้มี label ซึ่งตัวผมก็ไม่รู้ว่ามันสามารถสร้างเองได้ไหมเพราะตัวเว็บนี้ไม่ได้บอก label มาตราฐานมาให้เหมือนกับ ใน ML-02-Clustering ตัวอย่าง : https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering ซึ่งผมก็ได้ไป Re-search ข้อมูลมาได้ดังนี้ 
 <img src="IMG/bonn_files.png" alt="Bonn EEG dataset files" width="700">
-=======
->>>>>>> 19ab2102f0150c3196f062b9c8c40fdeb7d5ecf7
+
+

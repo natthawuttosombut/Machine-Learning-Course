@@ -4,10 +4,10 @@ import pandas as pd
 from scipy.signal import butter, filtfilt, welch #ความถี่
 from scipy.stats import skew, kurtosis #รูปคลื่น
 
-OUT_DIR = "RESULT_DATA"
-FS = 128
-CUT_OFF = 40
-ID_COLS = ["file", "channel", "region", "window"] #load_data.py
+out_dir = "RESULT_DATA"
+fs = 128
+cut_off = 40
+id_cols = ["file", "channel", "region", "window"] #load_data.py
 
 #standard wave_signal
 BANDS = {
@@ -20,12 +20,12 @@ BANDS = {
 }
 
 #low_pass_filter
-def lowpass_filter(signal, cut_off = CUT_OFF, fs = FS, order = 4):
+def lowpass_filter(signal, cut_off = cut_off, fs = fs, order = 4):
     nyq = fs / 2
     b, a = butter(order, cut_off / nyq, btype="low")
     return filtfilt(b, a, signal)
 
-def band_power(signal, fs=FS):
+def band_power(signal, fs=fs):
     freqs, psd = welch(signal, fs = fs, nperseg=256)
     powers = {}
     for name in BANDS:
@@ -59,7 +59,7 @@ def extract_features(signal):
 
 
 if __name__ == "__main__":
-    raw = pd.read_csv(os.path.join(OUT_DIR, "eeg_raw.csv"))        
+    raw = pd.read_csv(os.path.join(out_dir, "eeg_raw.csv"))        
     signal_cols = [c for c in raw.columns if c.startswith("x")]
     print("Raw data : ", raw.shape)
 
@@ -68,18 +68,18 @@ for i in range(len(raw)):
     signal = raw.loc[i, signal_cols].values.astype(float)
     signal = lowpass_filter(signal)
     feats = extract_features(signal)
-    for c in ID_COLS:
+    for c in id_cols:
         feats[c] = raw.loc[i, c]
     feature_rows.append(feats)
 feature = pd.DataFrame(feature_rows)
 
 
-cols = ID_COLS + [c for c in feature.columns if c not in ID_COLS]
+cols = id_cols + [c for c in feature.columns if c not in id_cols]
 feature = feature[cols]
 
-feature.to_csv(os.path.join(OUT_DIR, "eeg_features.csv"), index=False)
+feature.to_csv(os.path.join(out_dir, "eeg_features.csv"), index=False)
 print("Feature Table : ", feature.shape)
-print("Saved -> ", os.path.join(OUT_DIR, "eeg_features.csv"))
+print("Saved -> ", os.path.join(out_dir, "eeg_features.csv"))
 
 
 

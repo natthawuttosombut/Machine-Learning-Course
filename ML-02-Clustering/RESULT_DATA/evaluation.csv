@@ -1,0 +1,2 @@
+model,n_clusters,silhouette,davies_bouldin,calinski_harabasz_score
+K-means k = 3,3,0.3638,1.023,281.8026

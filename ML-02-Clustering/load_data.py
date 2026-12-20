@@ -13,6 +13,7 @@ window = fs * window_sec
 
 region_info = {
 
+    #key dict
     "Frontal" : ["Fp1", "Fp2", "AF3", "AF4", "F7", "F3", "Fz", "F4", "F8"],
     "Central" : ["FC5", "FC1", "FC2", "FC6", "C3", "Cz", "C4"],
     "Temporal" : ["T7", "T8"],
