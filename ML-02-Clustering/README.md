@@ -59,13 +59,13 @@ ML-02-Clustering/
 
 เเละในส่วนของ ประเมินประสิทธิภาพหรือตัวชี้วัด (Accuracy, Precision, Recall, F1-score หรือ RMSE) ผมก็ได้ศึกษาเพิ่มเติมมาดังนี้
 
-| ตัวชี้วัด | ใช้กับงาน | ความหมาย | สูตร | ช่วงค่า | ค่าที่ดี | ใช้กับโปรเจกต์นี้ได้ไหม |
-|---|---|---|---|---|---|---|
-| **Accuracy** | Classification | ทายถูกกี่ % จากข้อมูลทั้งหมด | (TP + TN) / ทั้งหมด | 0 – 1 | สูง | ❌ ไม่มี label |
-| **Precision** | Classification | ที่ทายว่าเป็นคลาสนี้ ถูกจริงกี่ % | TP / (TP + FP) | 0 – 1 | สูง | ❌ ไม่มี label |
-| **Recall** | Classification | ข้อมูลที่เป็นคลาสนี้จริง จับได้กี่ % | TP / (TP + FN) | 0 – 1 | สูง | ❌ ไม่มี label |
-| **F1-score** | Classification | ค่าเฉลี่ยแบบสมดุลระหว่าง Precision กับ Recall | 2 × P × R / (P + R) | 0 – 1 | สูง | ❌ ไม่มี label |
-| **RMSE** | Regression | ทายตัวเลขคลาดจากค่าจริงเฉลี่ยเท่าไหร่ | √(ค่าเฉลี่ยของ (ค่าจริง − ค่าที่ทาย)²) | 0 ขึ้นไป | **ต่ำ** | ❌ ไม่มีค่าจริง |
+| ตัวชี้วัด | ใช้กับงาน | ความหมาย | สูตร | ช่วงค่า | ค่าที่ดี |
+|---|---|---|---|---|---|
+| **Accuracy** | Classification | ทายถูกกี่ % จากข้อมูลทั้งหมด | (TP + TN) / ทั้งหมด | 0 – 1 | สูง |
+| **Precision** | Classification | ที่ทายว่าเป็นคลาสนี้ ถูกจริงกี่ % | TP / (TP + FP) | 0 – 1 | สูง |
+| **Recall** | Classification | ข้อมูลที่เป็นคลาสนี้จริง จับได้กี่ % | TP / (TP + FN) | 0 – 1 | สูง |
+| **F1-score** | Classification | ค่าเฉลี่ยแบบสมดุลระหว่าง Precision กับ Recall | 2 × P × R / (P + R) | 0 – 1 | สูง |
+| **RMSE** | Regression | ทายตัวเลขคลาดจากค่าจริงเฉลี่ยเท่าไหร่ | √(ค่าเฉลี่ยของ (ค่าจริง − ค่าที่ทาย)²) | 0 ขึ้นไป | **ต่ำ** |
 
 เนื่องด้วยจาก Raw Data ที่ผมใช้ไม่ได้ Labels ที่จะสามารถทำการประเมินประสิทธิภาพหรือตัวชี้วัด จึงใช้ตัวชี้วัดทั้ง 5 ตัวไม่ได้ และใช้ตัวชี้วัดภายในแทน เเต่ทั้งนี้ผมไม่รู้ว่ามันสามารถใช้Accuracy, Precision, Recall, F1-score หรือ RMSE ในการรประเมินประสิทธิภาพได้หรือไม่ ถ้าในอนาคตผมศึกษาเเล้วว่ามันสามารถทำได้ผมจะกลับมาอัปเดทให้นะครับ
 
@@ -82,11 +82,70 @@ ML-02-Clustering/
 | K-Means, k = 3 | 0.364 | 1.023 | 281.8 |
 | K-Means, k = 3 (หลังจูน) | **0.369** | – | – |
 
-**Summary:** K-Means ที่ k = 3 แบ่งกลุ่มได้ในระดับพอใช้ (silhouette 0.364) กลุ่มที่ได้แบ่งตาม**ช่วงเวลา** ไม่ได้แบ่งตามบริเวณสมอง และพบกลุ่มเล็ก 25 segment ที่มาจากช่อง FC2 เป็นหลัก ซึ่งน่าจะเป็นสัญญาณรบกวน
+**Summary:** K-Means ที่ k = 3 แบ่งกลุ่มได้ในระดับพอใช้ (silhouette 0.364) 
 
 <table>
   <tr>
     <td align="center"><img src="FIGURES/4_cluster_pca.png" alt="PCA: brain region vs K-Means clusters"></td>
   </tr>
 </table>
+
+## 🔧Fine-Tuning K-Means Parameters (การปรับจูน K-means ว่าลองเปลี่ยน hyperparameter แต่ละตัวแล้วผลจะเปลี่ยนอย่างไรบ้าง)
+
+| Parameter | ค่าที่ลอง | ผลที่ได้ |
+|---|---|---|
+| `scaler` | standard, minmax, robust | robust ได้ silhouette สูงสุด (0.567 ที่ k = 2) แต่ silhouette ของแต่ละ scaler คำนวณในสเกลต่างกัน จึงเทียบได้เฉพาะใน scaler เดียวกัน ใช้ standard ต่อเพื่อเทียบกับโมเดลหลัก |
+| `n_clusters` | 2, 3, 4, 5, 6 | k = 3 ดีที่สุดสำหรับ standard (silhouette 0.369) และ silhouette ลดลงเมื่อ k ตั้งแต่ 4 ขึ้นไป |
+| `n_init` | 1, 10, 20 | ยิ่งมาก inertia ยิ่งต่ำและผลยิ่งนิ่ง ถ้าใช้ init = random กับ n_init = 1 ผลแกว่งมาก (std ของ inertia 374) แต่ n_init ตั้งแต่ 10 ขึ้นไป std ต่ำกว่า 2 |
+| `init` | k-means++, random | k-means++ ใช้รอบน้อยกว่า (เฉลี่ย 4.7 รอบ เทียบกับ 10.3 รอบ) และนิ่งกว่าเมื่อ n_init = 1 |
+| `max_iter` | 10, 100, 300 | 100 รอบเพียงพอ ได้ผลเท่ากับ 300 (ใช้จริงไม่เกิน 15 รอบ) |
+| `algorithm` | lloyd, elkan | ได้ผลเหมือนกันทุกอย่าง ต่างกันแค่ความเร็ว |
+
+
+<table>
+  <tr>
+   <br>
+   ค่า silhouette ที่ดีที่สุดของแต่ละ scaler และ k จาก (tuning_best_per_k.csv) 
+    <td align="center"><img src="FIGURES/9_tuning_scaler_k.png" alt="Scaler and k" width="600"></td>
+   
+   | k | standard (ฟ้า) | minmax (ส้ม) | robust (เขียว) |
+   |---|---:|---:|---:|
+   | 2 | 0.347 | **0.398** | **0.567** |
+   | 3 | **0.369** | 0.340 | 0.397 |
+   | 4 | 0.325 | 0.298 | 0.323 |
+   | 5 | 0.302 | 0.273 | 0.315 |
+   | 6 | 0.278 | 0.269 | 0.309 |
+  </tr>
+  <tr>
+</table>
+
+ <table>
+  <tr>
+   <td>
+      ถ้าเปรียบเทียบค่า K = 3 ว่าดีที่สุด โดยผ่านกราฟ Elbow method จะได้ภาพดังนี้
+      <td align="center"><img src="FIGURES/11_tuning_stability.png" alt="Stability"></td>
+   </td>
+  </tr>
+ </table>
+
+
+ <table>
+ <tr>
+  <tr>
+   <br>
+
+ 
+   tuning_stability คือการที่ต้องการรู้ว่า ถ้าสุ่มจุดเริ่มต้นใหม่ ผลการจัดกลุ่มจะเปลี่ยนไปแค่ไหน?
+   <td align="center"><img src="FIGURES/11_tuning_stability.png" alt="Stability"></td>
+
+  
+   | การตั้งค่า | inertia เฉลี่ย (ต่ำดี) | silhouette เฉลี่ย (สูงดี) | ความนิ่ง |
+   |---|---:|---:|:---:|
+   | k-means++, n_init = 10 | 3,961.5 | 0.365 | ✅ |
+   | random, n_init = 10 | 3,964.2 | 0.363 | ✅ | 
+   | random, n_init = 1 | 4,147.5 | 0.342 | ❌ | 
+  </tr>
+ </tr>
+</table>
+
 
