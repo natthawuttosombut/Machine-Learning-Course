@@ -1,0 +1,2 @@
+criterion,max_depth,min_samples_leaf,min_samples_split,cv_accuracy
+gini,,1,2,0.9739583333333334

@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+         AFF       0.89      0.93      0.91        60
+         ARR       0.98      0.98      0.98        60
+         CHF       0.91      0.87      0.89        60
+         NSR       1.00      1.00      1.00        60
+
+    accuracy                           0.95       240
+   macro avg       0.95      0.95      0.95       240
+weighted avg       0.95      0.95      0.95       240
