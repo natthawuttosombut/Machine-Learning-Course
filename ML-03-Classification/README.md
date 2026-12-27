@@ -111,12 +111,12 @@ Lab03 (Classification) ผมได้เลือกโจทย์ที่ 3 
 ## ⚙️ค่า max_depth ที่ลองเปลี่ยน
 <table>
   <tr>
-    <td align="center"><img src="result_plot/04_depth_curve.png" alt="Accuracy vs max_depth"></td>
-    <td align="center"><img src="result_plot/05_compare_models.png" alt="Baseline vs Tuned"></td>
+    <td align="center"><img src="imgs/35710none.jpg" alt=""></td>
+    <td align="center"><img src="imgs/345.jpg" alt=""></td>
   </tr>
   <tr>
-    <td align="center"><b>Accuracy vs max_depth</b><br>คะแนน Validation เริ่มนิ่งที่ประมาณ 97%</td>
-    <td align="center"><b>Baseline vs Tuned</b><br>ได้คะแนนเท่ากันที่ 0.946</td>
+   <td align="center"><b>max_depth" : [3, 5, 7, 10, None]</b></td>
+    <td align="center"><b>max_depth": [3, 4, 5]</b><br></td>
   </tr>
 </table>
 </table>
