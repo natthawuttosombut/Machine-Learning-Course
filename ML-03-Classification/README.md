@@ -1,6 +1,6 @@
 # ML-03-Classification
 
- LAB02 Classification ผมได้เลือกโจทย์ที่ 3 คือ ข้อมูลการตรวจวัดสัญญาณไฟฟ้าที่เกิดจากการทำงานของหัวใจผ่านขั้วไฟฟ้า (Electrocardiogram: ECG) เเละได้ใช้ Data จากลิงค์ที่ 2 คือ (https://www.kaggle.com/datasets/akki2703/ecg-of-cardiac-ailments-dataset) เนื่องจาก data ที่โหลดมาข้อมูลค่อนข้างน้อยโดยมีข้อมูลอยู่ที่ 1,200 แถว × 56 คอลัมน์ เเละต่อไปนี้ก็จะเป็น ขั้นตอนของการ Process ตลอดในการทำ Lab03 ในครั้งนี้ครับ
+ LAB02 Classification ผมได้เลือกโจทย์ที่ 3 คือ ข้อมูลการตรวจวัดสัญญาณไฟฟ้าที่เกิดจากการทำงานของหัวใจผ่านขั้วไฟฟ้า (Electrocardiogram: ECG) เเละได้ใช้ Data จากลิงค์ที่ 2 คือ (https://www.kaggle.com/datasets/akki2703/ecg-of-cardiac-ailments-dataset) ข้อมูลมีทั้งหมด 1,200 เเถว เเละมี Label ทั้ง 4 class ได้เเเก่ ARR, AFF, CHF, NSR เเละต่อไปนี้ก็จะเป็น ขั้นตอนของการ Process ตลอดในการทำ Lab03 ในครั้งนี้ครับ
 
 ## ⚙️ Dataset and Experiment Setup (ข้อมูลดิบและการตั้งค่าต่างๆ)
 
@@ -95,3 +95,7 @@ ML-03-Classification/
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
 ![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white)
+
+
+## 📝 Summary (สรุปผล)
+Lab03 (Classification) ผมได้เลือกโจทย์ที่ 3 คือ ข้อมูลการตรวจวัดสัญญาณไฟฟ้าที่เกิดจากการทำงานของหัวใจผ่านขั้วไฟฟ้า ข้อมูลมีทั้งหมด 1,200 ซ
